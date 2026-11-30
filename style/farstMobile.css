@@ -399,23 +399,27 @@ footer a {
 
 .skills-section {
     position: relative;
-    width: min(100vh, 100% );
-    aspect-ratio: 3/3;
-    height: auto;
-    margin: auto;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100svh;
+    margin: 0 calc(50% - 50vw);
     padding: 0;
     background-image: url("../imagens/Designer.png");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    --skills-orbit-radius: min(10vw, 100px);
+    --skills-orbit-radius: 10vmin;
+    --skills-orbit-float: clamp(15px, 3.85vmin, 42px);
+    --skills-center-icon-size: 10vmin;
+    --skills-orbit-icon-size: 5vmin;
     --skills-orbit-center-x: 50%;
     --skills-react-center-y: 40%;
     --skills-orbit-center-y: 40%;
 }
 
 .skills-center-logo {
-  width: min(100px, 14vw);
+  width: var(--skills-center-icon-size);
     position: absolute;
     top: var(--skills-react-center-y);
     left: var(--skills-orbit-center-x);
@@ -423,7 +427,7 @@ footer a {
 }
 
 .skills-center-logo img {
-    width: clamp(32px, 10vw, 75px);
+    width: 100%;
     animation: skills-react-spin 15s linear infinite;
     filter:
       drop-shadow(0 0 40px #61dafb)
@@ -449,7 +453,7 @@ footer a {
 .skills-orbit img {
     position: absolute;
     max-width: none;
-    width: clamp(16px, 5vw, 40px);
+    width: var(--skills-orbit-icon-size);
     animation: skills-icon-float 5s ease-in-out infinite;
     filter: drop-shadow(0 0 15px #00ffff);
 }
@@ -498,7 +502,7 @@ footer a {
     50% {
         transform:
             translateX(var(--skills-orbit-radius))
-            translateY(-15px);
+            translateY(calc(0px - var(--skills-orbit-float)));
     }
 }
 
