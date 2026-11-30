@@ -72,3 +72,38 @@ function toggleanav() {
     mobileMenu.setAttribute("aria-expanded", "false");
   }
 }
+
+tsParticles.load("particulas", {
+  particles: {
+    number: {
+      value: 80
+    },
+
+    color: {
+      value: "#61dafb"
+    },
+
+    move: {
+      enable: true,
+      speed: 1
+    },
+
+    size: {
+      value: 2
+    },
+
+    opacity: {
+      value: 0.6
+    }
+  }
+});
+
+document.addEventListener("mousemove", (e) => {
+
+  const x = (e.clientX / window.innerWidth - 0.5) * 20;
+  const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+  document.querySelector(".skills-section").style.transform =
+      `rotateY(${x}deg) rotateX(${-y}deg)`;
+
+});

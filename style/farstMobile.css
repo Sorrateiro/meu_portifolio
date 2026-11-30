@@ -392,16 +392,129 @@ footer a {
   }
 }
 
-@media (max-width: 400px) {
-  header,
-  .header,
-  .cabecalho,
-  main,
-  .container,
-  .conteiner,
-  .content,
-  .conteudo {
-    padding-right: 20px;
-    padding-left: 20px;
-  }
+
+
+/* Orbita dos icones de tecnologias */
+
+
+.skills-section {
+    position: relative;
+    width: min(100vh, 100% );
+    aspect-ratio: 3/3;
+    height: auto;
+    margin: auto;
+    padding: 0;
+    background-image: url("../imagens/Designer.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    --skills-orbit-radius: min(10vw, 100px);
+    --skills-orbit-center-x: 50%;
+    --skills-react-center-y: 40%;
+    --skills-orbit-center-y: 40%;
+}
+
+.skills-center-logo {
+  width: min(100px, 14vw);
+    position: absolute;
+    top: var(--skills-react-center-y);
+    left: var(--skills-orbit-center-x);
+    transform: translate(-50%, -50%);
+}
+
+.skills-center-logo img {
+    width: clamp(32px, 10vw, 75px);
+    animation: skills-react-spin 15s linear infinite;
+    filter:
+      drop-shadow(0 0 40px #61dafb)
+      drop-shadow(0 0 10px #ace8f8);
+}
+
+@keyframes skills-react-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.skills-orbit {
+    position: absolute;
+    top: var(--skills-orbit-center-y);
+    left: var(--skills-orbit-center-x);
+    animation: skills-orbit-rotation 15s linear infinite;
+}
+
+.skills-orbit img {
+    position: absolute;
+    max-width: none;
+    width: clamp(16px, 5vw, 40px);
+    animation: skills-icon-float 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #00ffff);
+}
+
+.skills-orbit--html {
+    animation-duration: 18s;
+    
+}
+
+.skills-orbit--javascript {
+    animation-duration: 18s;
+    animation-delay: -3.6s;
+}
+
+.skills-orbit--node {
+    animation-duration: 18s;
+    animation-delay: -7.2s;
+}
+
+.skills-orbit--python {
+    animation-duration: 18s;
+    animation-delay: -10.8s;
+}
+
+.skills-orbit--php {
+    animation-duration: 18s;
+    animation-delay: -14.4s;
+}
+
+@keyframes skills-orbit-rotation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes skills-icon-float {
+    0%,
+    100% {
+        transform:
+            translateX(var(--skills-orbit-radius))
+            translateY(0);
+    }
+    50% {
+        transform:
+            translateX(var(--skills-orbit-radius))
+            translateY(-15px);
+    }
+}
+
+#particles {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+body {
+    background:
+        radial-gradient(
+            circle,
+            #0d1b2a,
+            #020617
+        );
+
+    overflow-x: hidden;
 }
