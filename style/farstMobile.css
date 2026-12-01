@@ -49,13 +49,46 @@ header {
   text-align: center;
 }
 
-.avatar {
+.avatar-flip {
   width: min(200px, 40vw);
   margin: 0 auto 18px;
-  border-radius: 50%;
+  aspect-ratio: 1;
+  perspective: 1000px;
+}
+
+.avatar-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.avatar-flip:hover .avatar-flip-inner,
+.avatar-flip:focus-visible .avatar-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.avatar-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  border-radius: 50%;
   border: 4px solid rgba(94, 234, 212, 0.7);
   box-shadow: var(--shadow);
+  backface-visibility: hidden;
+}
+
+.avatar-flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-flip-inner {
+    transition-duration: 0.01ms;
+  }
 }
 
 h1,
@@ -409,10 +442,10 @@ footer a {
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    --skills-orbit-radius: 10vmin;
+    --skills-orbit-radius: 12vmin;
     --skills-orbit-float: clamp(15px, 3.85vmin, 42px);
-    --skills-center-icon-size: 10vmin;
-    --skills-orbit-icon-size: 5vmin;
+    --skills-center-icon-size: clamp(80px, 11vmin, 128px);
+    --skills-orbit-icon-size: clamp(40px, 5.5vmin, 64px);
     --skills-orbit-center-x: 50%;
     --skills-react-center-y: 40%;
     --skills-orbit-center-y: 40%;
@@ -521,4 +554,22 @@ body {
         );
 
     overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+    .skills-section {
+        --skills-orbit-radius: clamp(54px, 17vw, 88px);
+        --skills-orbit-float: clamp(12px, 4vw, 24px);
+        --skills-center-icon-size: clamp(88px, 24vw, 132px);
+        --skills-orbit-icon-size: clamp(40px, 12vw, 64px);
+    }
+}
+
+@media (max-height: 500px) and (max-width: 900px) {
+    .skills-section {
+        --skills-orbit-radius: clamp(50px, 15vh, 72px);
+        --skills-orbit-float: clamp(10px, 4vh, 18px);
+        --skills-center-icon-size: clamp(68px, 18vh, 100px);
+        --skills-orbit-icon-size: clamp(32px, 9vh, 48px);
+    }
 }
