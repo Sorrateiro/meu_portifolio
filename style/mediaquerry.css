@@ -148,7 +148,269 @@ footer {
   padding: 2.5rem 0;
 }
 
+.tabela-wrapper {
+  max-width: 100%;
+  margin: 1rem 0 2.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: var(--shadow);
+  scrollbar-color: var(--accent) rgba(15, 23, 42, 0.88);
+}
 
+.tabela-wrapper:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tabela-wrapper table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela-wrapper th,
+.tabela-wrapper td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.tabela-wrapper thead th {
+  background: rgba(94, 234, 212, 0.12);
+  color: var(--accent);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.tabela-wrapper tbody th {
+  width: 23%;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tabela-wrapper tbody td {
+  color: var(--muted);
+}
+
+.tabela-wrapper tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.tabela-wrapper tbody tr:last-child th,
+.tabela-wrapper tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabela-wrapper tbody tr:hover {
+  background: rgba(94, 234, 212, 0.08);
+}
+
+@media (max-width: 600px) {
+  .tabela-wrapper {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .tabela-wrapper table {
+    min-width: 0;
+    display: block;
+  }
+
+  .tabela-wrapper thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .tabela-wrapper tbody {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .tabela-wrapper tbody tr {
+    display: grid;
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.88);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+  }
+
+  .tabela-wrapper tbody tr:nth-child(even),
+  .tabela-wrapper tbody tr:hover {
+    background: rgba(15, 23, 42, 0.88);
+  }
+
+  .tabela-wrapper tbody th,
+  .tabela-wrapper tbody td {
+    width: auto;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tabela-wrapper tbody th {
+    background: rgba(94, 234, 212, 0.12);
+    color: var(--accent);
+    text-align: left;
+  }
+
+  .tabela-wrapper tbody td::before {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .tabela-wrapper tbody td:nth-of-type(1)::before {
+    content: "Como funciona";
+  }
+
+  .tabela-wrapper tbody td:nth-of-type(2)::before {
+    content: "Benef\00ED cio";
+  }
+
+  .tabela-wrapper tbody tr:last-child th,
+  .tabela-wrapper tbody tr:last-child td {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tabela-wrapper tbody tr td:last-child {
+    border-bottom: 0;
+  }
+}
+
+.seo-list {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.4rem;
+  color: var(--muted);
+}
+
+.solucoes-grid,
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.solucao-card,
+.projeto-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(17, 25, 40, 0.78);
+  box-shadow: var(--shadow);
+}
+
+.solucao-card {
+  padding: 1.25rem;
+}
+
+.solucao-card h3,
+.projeto-card h3 {
+  color: var(--accent);
+  margin-bottom: 0.7rem;
+}
+
+.solucao-card p,
+.projeto-card p {
+  margin-bottom: 0.65rem;
+}
+
+.projeto-imagem {
+  display: block;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.projeto-imagem img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.25s ease;
+}
+
+.projeto-imagem:hover img,
+.projeto-imagem:focus-visible img {
+  transform: scale(1.03);
+}
+
+.projeto-conteudo {
+  padding: 1.25rem;
+}
+
+.cta-link,
+.whatsapp-float {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-link {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1.4rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #07131d;
+  box-shadow: var(--shadow);
+}
+
+.cta-link:hover,
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+}
+
+.cta-link:focus-visible,
+.whatsapp-float:focus-visible,
+.projeto-imagem:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 5.25rem;
+  bottom: 1.25rem;
+  z-index: 999;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: var(--shadow);
+}
+
+.whatsapp-float img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#seo,
+#solucoes,
+#projetos,
+#contato {
+  scroll-margin-top: 5rem;
+}
 
 form {
   display: flex;
@@ -220,5 +482,10 @@ footer {
   .lista a {
     width: 100%;
     text-align: center;
+  }
+
+  .whatsapp-float {
+    right: 1rem;
+    bottom: 5rem;
   }
 }
