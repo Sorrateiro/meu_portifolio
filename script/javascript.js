@@ -1,5 +1,5 @@
 
-function Aocarregar() {
+function AoCarregar() {
   const mobileMenu = document.getElementById("mobile-menu");
   const navbar = document.getElementById("navbar");
   const visualizacao = document.getElementById("visualização");

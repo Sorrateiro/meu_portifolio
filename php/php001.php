@@ -23,7 +23,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $feedback = 'Um dos campos ultrapassou o limite permitido. Revise e tente novamente.';
         } else {
             $destinatario = 'gregorytrajano289@gmail.com';
-            $assunto = 'Mensagem do Portfolio';
+            $assunto = 'Mensagem do Portfólio';
             $corpo = "Nome: {$nome}\nE-mail: {$email}\nMensagem:\n{$mensagem}";
             $cabecalhos = "Reply-To: {$email}\r\nContent-Type: text/plain; charset=UTF-8";
 

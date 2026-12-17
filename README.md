@@ -1,23 +1,24 @@
-# meu_portifolio
-pagina inicial da apresentaçãp / home
+# Meu portfólio
+
+Página inicial de apresentação e home.
 ## 👋 Sobre Mim
 
-Desenvolvedor Full Stack com praticas de :
+Desenvolvedor Full Stack com práticas em:
 - **Frontend**: HTML5, CSS3, JavaScript
 - **Backend**: PHP
 - **Ferramentas**: Git, GitHub
 
 ## 🚀 Projetos
 
-<p> Aqui você encontrará meus projetos e contribuições. Sinta-se livre para explorar meu código e entrar em contato!
-Navegue e descubra esse portifólio</p> 
+Aqui você encontrará meus projetos e contribuições. Sinta-se à vontade para explorar meu código e entrar em contato!
+Navegue e descubra este portfólio.
 
 ## 📫 Contato
 
-- GitHub: [seu-usuario](https://github.com/Sorrateiro)
-- Email: <email>greggorytrajano289@gmail.com </email>
-- telefone : +55 51 93501-8635
-- whatsap : (https://wa.me/5551935018635)
+- GitHub: [Sorrateiro](https://github.com/Sorrateiro)
+- E-mail: greggorytrajano289@gmail.com
+- Telefone: +55 51 93501-8635
+- WhatsApp: https://wa.me/5551935018635
 
 ---
 
